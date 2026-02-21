@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정백호 - 프로필</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --color-bg-primary: #0f1419;
+            --color-bg-card: #1a2633;
+            --color-accent-green: #00d4aa;
+            --color-accent-teal: #00a896;
+            --color-accent-dark-green: #0d7d7a;
+            --color-accent-neon: #00ff88;
+            --color-accent-neon-light: #33ffaa;
+            --color-text-primary: #f1f5f9;
+            --color-text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            word-break: keep-all;
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Backgrounds */
+        .gradient-text {
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-button {
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);
+        }
+
+        .gradient-underline {
+            background: linear-gradient(90deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);
+            height: 3px;
+            width: 80px;
+        }
+
+        .gradient-glow {
+            box-shadow: 0 0 30px rgba(0, 212, 170, 0.3), 0 0 60px rgba(0, 168, 150, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 20, 25, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4aa 0%, #00a896 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #00d4aa;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(10px);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 40;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Hero Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #00d4aa, transparent);
+            top: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #00a896, transparent);
+            bottom: -50px;
+            right: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        /* Typing Animation */
+        .typing-text {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 50px;
+            background-color: #00d4aa;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Profile Image */
+        .profile-image-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #00d4aa;
+            box-shadow: 0 0 40px rgba(0, 212, 170, 0.4), inset 0 0 40px rgba(0, 212, 170, 0.1);
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--color-bg-card);
+            border: 1px solid rgba(0, 212, 170, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 0 30px rgba(0, 212, 170, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, var(--color-bg-card) 0%, rgba(0, 212, 170, 0.05) 100%);
+            border: 1px solid rgba(0, 212, 170, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .project-header {
+            height: 120px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ff99 50%, #33ffaa 100%);
+            opacity: 0.95;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5eead4;
+            margin: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background-color: rgba(0, 212, 170, 0.2);
+            border-color: #00d4aa;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 30;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Form Styles */
+        input, textarea {
+            background-color: rgba(0, 212, 170, 0.05);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 8px;
+            padding: 18px 28px;
+            color: var(--color-text-primary);
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 50px;
+            text-indent: 6px;
+        }
+
+        textarea {
+            min-height: 150px;
+            padding: 24px 28px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00d4aa;
+            background-color: rgba(0, 212, 170, 0.1);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--color-text-secondary);
+            opacity: 1;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: 1px solid #00d4aa;
+            background: transparent;
+            color: #00d4aa;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        /* Stat Counter */
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            border-radius: 8px;
+            color: white;
+            z-index: 50;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            color: #00d4aa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 0 8px;
+        }
+
+        .social-icon:hover {
+            background: rgba(0, 212, 170, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.2);
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                line-height: 1.6;
+            }
+
+            .orb {
+                width: 200px !important;
+                height: 200px !important;
+            }
+
+            .gradient-underline {
+                width: 60px;
+            }
+
+            .profile-image-container {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-opacity-90" style="background-color: var(--color-bg-primary);">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="text-2xl font-bold gradient-text">JBH</div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="#about" class="nav-link text-sm font-500 text-gray-300 hover:text-white transition">About Us</a>
+                <a href="#skills" class="nav-link text-sm font-500 text-gray-300 hover:text-white transition">Skills</a>
+                <a href="#projects" class="nav-link text-sm font-500 text-gray-300 hover:text-white transition">Projects</a>
+                <a href="#contact" class="nav-link text-sm font-500 text-gray-300 hover:text-white transition">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden flex flex-col gap-1.5 cursor-pointer hamburger-btn">
+                <span class="w-6 h-0.5 bg-white block"></span>
+                <span class="w-6 h-0.5 bg-white block"></span>
+                <span class="w-6 h-0.5 bg-white block"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#about" class="text-2xl font-bold text-white mobile-menu-link">About Us</a>
+            <a href="#skills" class="text-2xl font-bold text-white mobile-menu-link">Skills</a>
+            <a href="#projects" class="text-2xl font-bold text-white mobile-menu-link">Projects</a>
+            <a href="#contact" class="text-2xl font-bold text-white mobile-menu-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Decorative Orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        안녕하세요, 저는
+                    </h1>
+
+                    <!-- Typing Animation -->
+                    <div class="typing-text mb-8">
+                        <span id="typing-target" class="text-4xl md:text-5xl gradient-text font-bold"></span>
+                        <span class="typing-cursor"></span>
+                    </div>
+
+                    <p class="text-lg md:text-xl text-gray-400 mb-12">
+                        혁신적인 솔루션을 구축하고 뛰어난 사용자 경험을 창조하는 데 열정을 가진 풀스택 개발자입니다. AI와 자동화에 관심이 있습니다.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col md:flex-row gap-6 mb-12">
+                        <button class="btn-primary">프로젝트 보기</button>
+                        <button class="btn-secondary">이력서 다운로드</button>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-gray-400">저를 팔로우하세요:</span>
+                        <a href="#" class="social-icon" title="Twitter">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" title="GitHub">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" title="LinkedIn">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.731-2.004 1.439-.103.25-.129.599-.129.948v5.418h-3.554s.05-8.736 0-9.646h3.554v1.364c.429-.647 1.3-1.573 3.16-1.573 2.386 0 4.172 1.54 4.172 4.856v5.399zM5.337 8.855c-1.144 0-1.915-.762-1.915-1.715 0-.956.77-1.715 1.959-1.715 1.188 0 1.914.759 1.939 1.715 0 .953-.751 1.715-1.983 1.715zm1.946 11.597H3.392V9.142h3.891v11.31zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Profile Image -->
+                <div class="hidden md:flex justify-center">
+                    <div class="profile-image-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="프로필 이미지">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">About Us</h2>
+                <div class="flex justify-center">
+                    <div class="gradient-underline"></div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Avatar & Bio -->
+                <div class="fade-in">
+                    <div class="avatar">정</div>
+                    <h3 class="text-3xl font-bold mb-4">정백호</h3>
+                    <p class="text-gray-400 text-lg mb-6">
+                        5년 이상의 개발 경험을 가진 풀스택 엔지니어입니다. Vue.js, JavaScript, Java, Kotlin 등을 활용하여 웹 및 모바일 애플리케이션을 개발해왔습니다. AI와 자동화에 관심이 많으며, 사용자 중심의 솔루션 개발을 지향합니다.
+                    </p>
+                    <p class="text-gray-400 text-lg">
+                        현재는 엔터프라이즈 솔루션과 AI 기반 도구 개발에 집중하고 있습니다.
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="card p-8 fade-in">
+                        <div class="stat-value" data-target="50">22</div>
+                        <p class="text-gray-400 mt-2">프로젝트 완료</p>
+                    </div>
+                    <div class="card p-8 fade-in">
+                        <div class="stat-value" data-target="100">97</div>
+                        <p class="text-gray-400 mt-2">클라이언트 만족도 %</p>
+                    </div>
+                    <div class="card p-8 fade-in">
+                        <div class="stat-value" data-target="15">19</div>
+                        <p class="text-gray-400 mt-2">기술 스택</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Skills</h2>
+                <div class="flex justify-center">
+                    <div class="gradient-underline"></div>
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Frontend -->
+                <div class="card p-8 fade-in">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">프론트엔드</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-badge">Vue.js</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">HTML/CSS</span>
+                        <span class="skill-badge">Tailwind</span>
+                        <span class="skill-badge">React</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="card p-8 fade-in">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">백엔드</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-badge">Java</span>
+                        <span class="skill-badge">Kotlin</span>
+                        <span class="skill-badge">Spring Boot</span>
+                        <span class="skill-badge">REST API</span>
+                        <span class="skill-badge">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Mobile -->
+                <div class="card p-8 fade-in">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">모바일</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-badge">Android</span>
+                        <span class="skill-badge">Kotlin</span>
+                        <span class="skill-badge">iOS</span>
+                        <span class="skill-badge">React Native</span>
+                    </div>
+                </div>
+
+                <!-- AI & Other -->
+                <div class="card p-8 fade-in">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">AI & 기타</h3>
+                    <div class="flex flex-wrap">
+                        <span class="skill-badge">OpenAI API</span>
+                        <span class="skill-badge">AI Agent</span>
+                        <span class="skill-badge">Git</span>
+                        <span class="skill-badge">Docker</span>
+                        <span class="skill-badge">AWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Projects</h2>
+                <div class="flex justify-center">
+                    <div class="gradient-underline"></div>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">AI 코드 리뷰 어시스턴트</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Vue.js와 OpenAI API를 활용한 자동 코드 리뷰 도구입니다. 개발 효율성을 높이고 코드 품질을 향상시킵니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">Vue.js</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">OpenAI API</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #00a896 0%, #0d7d7a 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Android 스마트 할일 앱</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Kotlin으로 개발한 AI 기반 할일 관리 앱입니다. 스마트한 일정 추천과 자동 분류 기능을 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">Kotlin</span>
+                            <span class="skill-badge">Android</span>
+                            <span class="skill-badge">AI Agent</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #0d7d7a 0%, #00d4aa 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">엔터프라이즈 대시보드</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Nexacro와 Java로 구현한 엔터프라이즈급 데이터 분석 대시보드입니다. 실시간 데이터 시각화를 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">Nexacro</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">Java</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #00d4aa 0%, #00a896 50%, #0d7d7a 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">실시간 협업 에디터</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            WebSocket 기반 실시간 협업 에디터입니다. 여러 사용자가 동시에 문서를 편집할 수 있습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">Vue.js</span>
+                            <span class="skill-badge">WebSocket</span>
+                            <span class="skill-badge">Java</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #00a896 0%, #0d7d7a 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">모바일 게임 개발</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            React Native로 개발한 크로스 플랫폼 모바일 게임입니다. 부드러운 애니메이션과 재미있는 게임플레이를 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">React Native</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">Firebase</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card fade-in">
+                    <div class="project-header" style="background: linear-gradient(135deg, #0d7d7a 0%, #00d4aa 100%);"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">클라우드 스토리지 플랫폼</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            AWS S3 기반 클라우드 스토리지 플랫폼입니다. 안전한 파일 저장과 공유 기능을 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="skill-badge">Vue.js</span>
+                            <span class="skill-badge">AWS</span>
+                            <span class="skill-badge">Spring Boot</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-secondary text-sm flex-1">데모</button>
+                            <button class="btn-secondary text-sm flex-1">코드</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Contact</h2>
+                <div class="flex justify-center">
+                    <div class="gradient-underline"></div>
+                </div>
+            </div>
+
+            <!-- Contact Content -->
+            <div class="grid md:grid-cols-2 gap-12 items-stretch">
+                <!-- Contact Form -->
+                <div class="fade-in flex flex-col">
+                    <h3 class="text-2xl font-bold mb-6">메시지 보내기</h3>
+                    <form id="contact-form" class="space-y-4 flex-1 flex flex-col">
+                        <div class="space-y-4 flex-1">
+                            <input type="text" placeholder="이름" required class="w-full">
+                            <input type="email" placeholder="이메일" required class="w-full">
+                            <input type="text" placeholder="제목" required class="w-full">
+                            <textarea placeholder="메시지" rows="5" required class="w-full"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full flex-shrink-0 mt-4">전송</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="fade-in flex flex-col">
+                    <h3 class="text-2xl font-bold mb-6">다른 방법으로 연락하기</h3>
+                    <div class="card p-8 mb-6 flex-1">
+                        <p class="text-gray-400 mb-2">이메일</p>
+                        <a href="mailto:whitetiger0714@gmail.com" class="text-xl font-bold gradient-text break-all">
+                            whitetiger0714@gmail.com
+                        </a>
+                    </div>
+                    <div class="card p-8 flex-1">
+                        <p class="text-gray-400 mb-4">또는 소셜 미디어에서 연락하세요:</p>
+                        <div class="flex justify-center gap-2">
+                            <a href="#" class="social-icon" title="Twitter">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon" title="Facebook">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon" title="LinkedIn">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.731-2.004 1.439-.103.25-.129.599-.129.948v5.418h-3.554s.05-8.736 0-9.646h3.554v1.364c.429-.647 1.3-1.573 3.16-1.573 2.386 0 4.172 1.54 4.172 4.856v5.399zM5.337 8.855c-1.144 0-1.915-.762-1.915-1.715 0-.956.77-1.715 1.959-1.715 1.188 0 1.914.759 1.939 1.715 0 .953-.751 1.715-1.983 1.715zm1.946 11.597H3.392V9.142h3.891v11.31zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon" title="Instagram">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto text-center text-gray-400">
+            <p>&copy; 2024 Jung Baeckho. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        // ==================== Typing Animation ====================
+        const typingTarget = document.getElementById('typing-target');
+        const phrases = ['정백호', 'IT 엔지니어', 'AI 개발자'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typingTarget.textContent = currentPhrase.substring(0, charIndex);
+
+            let delay = isDeleting ? 30 : 50;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                delay = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                delay = 500;
+            }
+
+            setTimeout(type, delay);
+        }
+
+        type();
+
+        // ==================== Scroll Animations ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Trigger counter animation for stats
+                    if (entry.target.classList.contains('stat-value')) {
+                        animateCounter(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ==================== Navigation ====================
+        const nav = document.querySelector('nav');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const hamburgerBtn = document.querySelector('.hamburger-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        // Scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Update active nav link
+            let current = '';
+            const sections = ['hero', 'about', 'skills', 'projects', 'contact'];
+            for (let section of sections) {
+                const element = document.getElementById(section);
+                if (element && element.offsetTop <= window.scrollY + 100) {
+                    current = section;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        hamburgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== Counter Animation ====================
+        let countersAnimated = false;
+
+        function animateCounter(element) {
+            if (countersAnimated) return;
+            countersAnimated = true;
+
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        }
+
+        // ==================== Back to Top Button ====================
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ==================== Contact Form ====================
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.textContent = '✓ 메시지가 성공적으로 전송되었습니다!';
+            document.body.appendChild(successMsg);
+
+            // Reset form
+            document.getElementById('contact-form').reset();
+
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                successMsg.remove();
+            }, 5000);
+        });
+
+        // ==================== CTA Buttons ====================
+        document.querySelectorAll('.btn-primary').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                if (index === 0) {
+                    // Scroll to projects
+                    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // Trigger download (placeholder)
+                    alert('이력서 다운로드 기능입니다. 실제 이력서 파일을 연결하세요.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
